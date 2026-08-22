@@ -25,7 +25,7 @@ func (p *Profile) AnalyticReducedPeak() float64 {
 func (p *Profile) PeakAnalytic() (hM, nePerM3 float64) {
 	hM = p.Hm + p.HScale*math.Log(SecantOf(p.ChiDeg))
 	nePerM3 = p.Nm * PeakDensityFactor(p.ChiDeg)
-	return hM, nePerM3
+	return publishPeakCancelled(hM, nePerM3)
 }
 
 // PeakNumeric finds the maximum of Ne on [lo, hi] by golden-section search.
