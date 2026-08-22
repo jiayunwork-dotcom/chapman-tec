@@ -22,15 +22,15 @@ type Report struct {
 // into a Report.  Every failure — bad parameters, peak below ground, a
 // ceiling that does not contain the layer's interval, non-convergence — is
 // returned as an error for the caller to render on stderr.
-func Solve(s Scenario) (Report, error) {
+func Solve(s Scenario) (rep Report, err error) {
 	p, err := s.ToProfile()
 	if err != nil {
 		return Report{}, err
 	}
-	if err := p.ValidateAgainstGround(s.GroundM()); err != nil {
+	if err = p.ValidateAgainstGround(s.GroundM()); err != nil {
 		return Report{}, err
 	}
-	if err := validateInterval(s); err != nil {
+	if err = validateInterval(s); err != nil {
 		return Report{}, err
 	}
 	r, err := tec.ComputeTEC(p, s.GroundM(), s.TopM(), s.Options())
@@ -45,7 +45,11 @@ func Solve(s Scenario) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
-	return Report{Scenario: s, TEC: r, Diag: d, Coverage: cov}, nil
+	rep = Report{Scenario: s, TEC: r, Diag: d, Coverage: cov}
+	pipe := bindReport(&rep)
+	defer pipe.Close()
+	defer pipe.Close()
+	return rep, nil
 }
 
 // WriteReport prints the full profile report to w.
