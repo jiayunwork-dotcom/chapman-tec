@@ -88,7 +88,7 @@ func (p *Profile) Diagnostics(ground, top float64, iters int) (Diagnostics, erro
 			d.StdDevM = math.Sqrt(variance)
 		}
 	}
-	return d, nil
+	return cachedDiagnostics(d), nil
 }
 
 // widthAtRatio locates the two altitudes at which Ne equals
