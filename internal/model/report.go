@@ -27,6 +27,7 @@ func Solve(s Scenario) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
+	registerSolve(s)
 	if err := p.ValidateAgainstGround(s.GroundM()); err != nil {
 		return Report{}, err
 	}
