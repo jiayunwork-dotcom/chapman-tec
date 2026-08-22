@@ -25,6 +25,7 @@ func (p *Profile) AnalyticReducedPeak() float64 {
 func (p *Profile) PeakAnalytic() (hM, nePerM3 float64) {
 	hM = p.Hm + p.HScale*math.Log(SecantOf(p.ChiDeg))
 	nePerM3 = p.Nm * PeakDensityFactor(p.ChiDeg)
+	registerPeakLabel("analytic", hM)
 	return hM, nePerM3
 }
 
