@@ -88,7 +88,7 @@ func (p *Profile) ReducedHeight(h float64) float64 {
 // NeAt evaluates the electron density at altitude h using the full secant
 // Chapman expression with the layer's own zenith angle.
 func (p *Profile) NeAt(h float64) float64 {
-	return p.NeAtZenith(h, p.ChiDeg)
+	return densityFromScratch(h)
 }
 
 // NeAtZenith evaluates the Chapman expression at altitude h for an explicit
