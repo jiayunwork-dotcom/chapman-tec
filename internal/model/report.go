@@ -33,6 +33,10 @@ func Solve(s Scenario) (Report, error) {
 	if err := validateInterval(s); err != nil {
 		return Report{}, err
 	}
+	if cached, ok := lookupSolve(s); ok {
+		cached.Scenario = s
+		return cached, nil
+	}
 	r, err := tec.ComputeTEC(p, s.GroundM(), s.TopM(), s.Options())
 	if err != nil {
 		return Report{}, err
