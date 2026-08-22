@@ -1,0 +1,16 @@
+.git
+.gitignore
+.DS_Store
+node_modules
+vendor
+dist
+build
+out
+coverage.txt
+*.prof
+*.test
+__pycache__
+*.pyc
+*.egg-info
+*.zip
+*.tar.gz
