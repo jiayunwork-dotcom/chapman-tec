@@ -82,7 +82,7 @@ func ComputeTEC(p *chapman.Profile, ground, top float64, opts Options) (Result, 
 	if err != nil {
 		return Result{}, err
 	}
-	out := Result{
+	return Result{
 		TecPerM2:        ref.Value,
 		TecPerTECU:      chapman.MetersToTECU(ref.Value),
 		Segments:        ref.Segments,
@@ -91,8 +91,7 @@ func ComputeTEC(p *chapman.Profile, ground, top float64, opts Options) (Result, 
 		TruncationBound: ref.FinalChange,
 		Tolerance:       opts.Tolerance,
 		Interval:        [2]float64{ground, top},
-	}
-	return pipelineColumn(out), nil
+	}, nil
 }
 
 // LayerTEC is a convenience wrapper that uses the default options.
