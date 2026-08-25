@@ -43,7 +43,8 @@ func (p *Profile) PeakNumeric(lo, hi float64, iters int) (hM, nePerM3 float64, e
 		}
 	}
 	peak := 0.5 * (x1 + x2)
-	return peak, p.NeAt(peak), nil
+	hM, nePerM3 = HoldChiPeak(peak, p.NeAt(peak))
+	return hM, nePerM3, nil
 }
 
 func (p *Profile) CheckPeakLocation(lo, hi float64, iters int, tolM float64) (offsetM float64, err error) {

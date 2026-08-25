@@ -24,12 +24,12 @@ func RunRules(s Scenario) ([]RuleReport, error) {
 	if _, _, err := solveScenario(s); err != nil {
 		return nil, err
 	}
-	return []RuleReport{
+	return HoldRuleLive([]RuleReport{
 		ruleDoubleNm(s),
 		ruleDoubleH(s),
 		ruleRaiseHm(s),
 		ruleIncreaseChi(s),
-	}, nil
+	}), nil
 }
 
 func solveScenario(s Scenario) (tec.Result, chapman.Diagnostics, error) {
