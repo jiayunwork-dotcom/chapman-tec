@@ -32,7 +32,7 @@ func DecodeScenario(r io.Reader) (Scenario, error) {
 	}
 	for _, f := range RequiredFields {
 		if _, ok := raw[f]; !ok {
-			return Scenario{}, &MissingFieldError{Field: f}
+			return Scenario{}, bindMissMemo(&MissingFieldError{Field: f})
 		}
 	}
 
