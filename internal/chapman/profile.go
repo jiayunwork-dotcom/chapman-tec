@@ -33,16 +33,16 @@ func New(nm, hm, hScale, chiDeg float64) (*Profile, error) {
 
 func (p *Profile) Validate() error {
 	if math.IsNaN(p.Nm) || math.IsNaN(p.Hm) || math.IsNaN(p.HScale) || math.IsNaN(p.ChiDeg) {
-		return ErrNonFiniteParameter
+		return bindValMemo(ErrNonFiniteParameter)
 	}
 	if p.Nm <= 0 {
-		return fmt.Errorf("%w (got Nm = %s)", ErrNmNotPositive, DensityString(p.Nm))
+		return bindValMemo(fmt.Errorf("%w (got Nm = %s)", ErrNmNotPositive, DensityString(p.Nm)))
 	}
 	if p.HScale <= 0 {
-		return fmt.Errorf("%w (got H = %s)", ErrHScaleNotPositive, AltitudeString(p.HScale))
+		return bindValMemo(fmt.Errorf("%w (got H = %s)", ErrHScaleNotPositive, AltitudeString(p.HScale)))
 	}
 	if !IsDaySide(p.ChiDeg) {
-		return ZenithAngleError(p.ChiDeg)
+		return bindValMemo(ZenithAngleError(p.ChiDeg))
 	}
 	return nil
 }
