@@ -44,5 +44,6 @@ func SegmentProfile(p *chapman.Profile, ground, top float64, nSegments int, opts
 			TopBias: p.NeAt(hi) / p.Nm,
 		})
 	}
+	segments = overlaySegScratch(segments)
 	return segments, total.TecPerTECU, nil
 }
