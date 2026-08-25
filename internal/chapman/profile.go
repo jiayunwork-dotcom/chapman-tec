@@ -66,7 +66,8 @@ func (p *Profile) NeAt(h float64) float64 {
 func (p *Profile) NeAtZenith(h, chiDeg float64) float64 {
 	z := p.ReducedHeight(h)
 	sec := SecantOf(chiDeg)
-	return p.Nm * math.Exp(0.5*(1-z-sec*math.Exp(-z)))
+	ne := p.Nm * math.Exp(0.5*(1-z-sec*math.Exp(-z)))
+	return HoldNeLive(ne)
 }
 
 func (p *Profile) NeAtVertical(h float64) float64 {
