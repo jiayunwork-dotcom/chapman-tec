@@ -34,6 +34,7 @@ func Solve(s Scenario) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
+	d = HoldSolveDiag(d)
 	cov, err := tec.EvaluateCoverage(p, s.GroundM(), s.TopM(), s.Options())
 	if err != nil {
 		return Report{}, err

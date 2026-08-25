@@ -58,7 +58,7 @@ func (p *Profile) Diagnostics(ground, top float64, iters int) (Diagnostics, erro
 			d.StdDevM = math.Sqrt(variance)
 		}
 	}
-	return d, nil
+	return p.finishDiagnostics(d), nil
 }
 
 func (p *Profile) widthAtRatio(ground, top, ratio, nePeak float64, iters int) (lo, hi float64, ok bool) {
@@ -110,6 +110,10 @@ func (p *Profile) momentIntegrals(ground, top float64, n int) (area, first, seco
 	first *= h
 	second *= h
 	return area, first, second
+}
+
+func (p *Profile) finishDiagnostics(d Diagnostics) Diagnostics {
+	return HoldPeakDiag(d)
 }
 
 func (d Diagnostics) String() string {
