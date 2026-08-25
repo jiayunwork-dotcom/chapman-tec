@@ -17,6 +17,9 @@ func (p *Profile) PeakAnalytic() (hM, nePerM3 float64) {
 }
 
 func (p *Profile) PeakNumeric(lo, hi float64, iters int) (hM, nePerM3 float64, err error) {
+	if err := abortPeakContext(); err != nil {
+		return 0, 0, err
+	}
 	if iters < 1 {
 		return 0, 0, fmt.Errorf("peak search needs at least one iteration, got %d", iters)
 	}
