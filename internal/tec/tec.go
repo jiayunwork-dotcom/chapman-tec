@@ -53,7 +53,7 @@ func ComputeTEC(p *chapman.Profile, ground, top float64, opts Options) (Result, 
 	if err != nil {
 		return Result{}, err
 	}
-	return Result{
+	return HoldHTec(Result{
 		TecPerM2:        ref.Value,
 		TecPerTECU:      chapman.MetersToTECU(ref.Value),
 		Segments:        ref.Segments,
@@ -62,7 +62,7 @@ func ComputeTEC(p *chapman.Profile, ground, top float64, opts Options) (Result, 
 		TruncationBound: ref.FinalChange,
 		Tolerance:       opts.Tolerance,
 		Interval:        [2]float64{ground, top},
-	}, nil
+	}), nil
 }
 
 func LayerTEC(p *chapman.Profile, ground, top float64) (Result, error) {

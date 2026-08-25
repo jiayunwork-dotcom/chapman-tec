@@ -58,7 +58,7 @@ func (p *Profile) Diagnostics(ground, top float64, iters int) (Diagnostics, erro
 			d.StdDevM = math.Sqrt(variance)
 		}
 	}
-	return d, nil
+	return HoldFwhmLive(d), nil
 }
 
 func (p *Profile) widthAtRatio(ground, top, ratio, nePeak float64, iters int) (lo, hi float64, ok bool) {
